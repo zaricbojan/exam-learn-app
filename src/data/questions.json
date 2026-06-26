@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "chapter": "Chapter 1: Intro & Physical Layer",
+    "difficulty": "medium",
+    "tags": ["Switching", "Delay"],
+    "question": "Is the end-to-end delay in a packet switching system always smaller than in a circuit switching system?",
+    "options": [
+      "Yes, because packet switching avoids the connection setup time.",
+      "No, packet switching introduces variable queuing delays and store-and-forward delays.",
+      "Yes, because packets travel at the speed of light, which is faster than circuits.",
+      "No, because circuit switching compresses data before transmission."
+    ],
+    "correctAnswer": "No, packet switching introduces variable queuing delays and store-and-forward delays.",
+    "explanations": {
+      "correct": "Packet switching uses a store-and-forward mechanism and queues packets at each router, leading to variable delays. Circuit switching has a fixed, constant delay after the initial setup.",
+      "wrong": [
+        "While packet switching avoids connection setup, the store-and-forward and queuing delays often make it slower end-to-end.",
+        "Propagation speed is a property of the physical medium, not the switching technique.",
+        "Circuit switching allocates dedicated bandwidth; it does not inherently compress data."
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "chapter": "Chapter 2: Physical Layer",
+    "difficulty": "hard",
+    "tags": ["Capacity", "Shannon"],
+    "question": "According to Shannon's Theorem, what limits the maximum data transmission rate of a channel?",
+    "options": [
+      "Only the bandwidth of the channel.",
+      "The bandwidth and the Signal-to-Noise Ratio (SNR).",
+      "The propagation speed of the medium.",
+      "The type of multiplexing used (FDMA, TDMA)."
+    ],
+    "correctAnswer": "The bandwidth and the Signal-to-Noise Ratio (SNR).",
+    "explanations": {
+      "correct": "Shannon's capacity formula is C = B * log2(1 + SNR), meaning both Bandwidth (B) and SNR limit the maximum error-free data rate.",
+      "wrong": [
+        "Bandwidth is only one part of the equation; noise also plays a crucial role.",
+        "Propagation speed affects latency, not the maximum capacity of the channel.",
+        "Multiplexing divides the channel but does not increase its fundamental theoretical capacity."
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "chapter": "Chapter 4: Data Link & MAC",
+    "difficulty": "medium",
+    "tags": ["CSMA/CD", "Ethernet"],
+    "question": "Why does CSMA/CD require a minimum frame length?",
+    "options": [
+      "To ensure the frame is large enough to hold the IP header.",
+      "To prevent the network from being overloaded with too many small frames.",
+      "To ensure the sender is still transmitting when a collision signal returns, allowing it to detect the collision.",
+      "To maximize the throughput of the Ethernet bus."
+    ],
+    "correctAnswer": "To ensure the sender is still transmitting when a collision signal returns, allowing it to detect the collision.",
+    "explanations": {
+      "correct": "If a frame is too short, the sender might finish transmitting before the collision signal travels back. A minimum length ensures the sender detects the collision and can trigger a retransmission.",
+      "wrong": [
+        "The minimum length is a physical layer/MAC requirement, not related to IP headers.",
+        "While small frames increase overhead, collision detection is the technical reason for the minimum length.",
+        "Minimum frame sizes actually slightly decrease efficiency due to padding, but are strictly necessary for collision detection."
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "chapter": "Chapter 5: Network Layer",
+    "difficulty": "medium",
+    "tags": ["IP", "Addressing"],
+    "question": "What is the primary function of the ARP protocol?",
+    "options": [
+      "To dynamically map an IP address to a MAC address.",
+      "To dynamically map a domain name to an IP address.",
+      "To translate private IP addresses to public IP addresses.",
+      "To find the shortest path to a destination router."
+    ],
+    "correctAnswer": "To dynamically map an IP address to a MAC address.",
+    "explanations": {
+      "correct": "Address Resolution Protocol (ARP) resolves network layer addresses (IP) into link layer addresses (MAC) so frames can be delivered on a local network.",
+      "wrong": [
+        "Mapping domain names to IP addresses is the job of DNS.",
+        "Translating private to public IPs is done by NAT (Network Address Translation).",
+        "Finding the shortest path is done by routing protocols like OSPF or Dijkstra's algorithm."
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "chapter": "Chapter 6: Transport Layer",
+    "difficulty": "easy",
+    "tags": ["TCP", "UDP"],
+    "question": "Why does DNS primarily use UDP instead of TCP?",
+    "options": [
+      "Because DNS requires a persistent connection to the server.",
+      "Because UDP provides reliable, in-order delivery which DNS needs.",
+      "To minimize overhead and latency, as DNS requests are typically small, single-packet queries.",
+      "Because TCP cannot handle multiple clients at the same time."
+    ],
+    "correctAnswer": "To minimize overhead and latency, as DNS requests are typically small, single-packet queries.",
+    "explanations": {
+      "correct": "DNS queries are usually small enough to fit in a single packet. Avoiding TCP's 3-way handshake drastically reduces latency for resolving domain names.",
+      "wrong": [
+        "DNS does not need a persistent connection; it's a simple request-reply model.",
+        "UDP is unreliable and does not guarantee in-order delivery; it lacks ACKs.",
+        "TCP can handle millions of concurrent connections; this is not a limitation."
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "chapter": "Chapter 7: Application Layer",
+    "difficulty": "medium",
+    "tags": ["HTTP", "Web"],
+    "question": "In HTTP/1.1, what is the purpose of persistent connections (Keep-Alive)?",
+    "options": [
+      "To encrypt the data transmitted between the client and server.",
+      "To allow multiple web pages or objects to be sent over the same TCP connection.",
+      "To prevent the server from crashing under heavy load.",
+      "To automatically refresh the webpage when the content changes."
+    ],
+    "correctAnswer": "To allow multiple web pages or objects to be sent over the same TCP connection.",
+    "explanations": {
+      "correct": "Persistent connections keep the TCP connection open after a request, allowing subsequent requests (like images or other pages) to avoid the overhead of setting up a new TCP connection.",
+      "wrong": [
+        "Encryption is handled by TLS/SSL (HTTPS), not by HTTP Keep-Alive.",
+        "Keep-Alive can actually increase server memory load if too many connections are kept open idle.",
+        "WebSockets or Server-Sent Events are used for pushing real-time updates, not basic persistent connections."
+      ]
+    }
+  }
+]
